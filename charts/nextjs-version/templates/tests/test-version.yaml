@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "nextjs-version.fullname" . }}-test
+  labels:
+    {{- include "nextjs-version.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: hook-succeeded
+spec:
+  restartPolicy: Never
+  containers:
+    - name: check
+      image: busybox:1.37.0
+      command:
+        - sh
+        - -c
+        - |
+          out=$(wget -qO- http://{{ include "nextjs-version.fullname" . }}:{{ .Values.service.port }}/api/version)
+          echo "$out"
+          echo "$out" | grep -q '"version":"{{ .Chart.Version }}"'

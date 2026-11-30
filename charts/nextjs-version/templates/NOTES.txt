@@ -1,0 +1,6 @@
+Release {{ .Release.Name }} installed in namespace {{ .Release.Namespace }}.
+Chart version: {{ .Chart.Version }}  Application version: {{ .Chart.AppVersion }}
+
+Check it with:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "nextjs-version.fullname" . }} 8080:{{ .Values.service.port }}
+  curl http://localhost:8080/api/version

@@ -1,0 +1,29 @@
+name: Release chart
+
+on:
+  push:
+    branches: [main]
+    paths: ["charts/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Configure git identity
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+      - uses: azure/setup-helm@v5.1.0
+      - name: Lint
+        run: helm lint --strict charts/nextjs-version
+      - uses: helm/chart-releaser-action@v1.9.0
+        with:
+          config: cr.yaml
+        env:
+          CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}

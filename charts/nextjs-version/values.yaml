@@ -1,0 +1,25 @@
+replicaCount: 1
+
+image:
+  repository: nextjs-version-app
+  # Defaults to the chart appVersion when empty.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  # Used only when type is NodePort. Empty lets Kubernetes choose one.
+  nodePort: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    memory: 256Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

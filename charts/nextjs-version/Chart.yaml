@@ -1,0 +1,6 @@
+apiVersion: v2
+name: nextjs-version
+description: Runs the Next.js version service, which reports its application version and the chart version.
+type: application
+version: 0.0.1
+appVersion: "0.1.0"
