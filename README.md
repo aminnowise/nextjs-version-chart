@@ -48,11 +48,9 @@ helm lint --strict charts/nextjs-version
 2. Install from the published repository.
 
 ```bash
-helm repo add nextjs-version https://<owner>.github.io/nextjs-version-chart
+helm repo add nextjs-version https://aminnowise.github.io/nextjs-version-chart
 helm install nextjs-version nextjs-version/nextjs-version --version 0.0.1 --namespace dev --create-namespace
 ```
-
-- `<owner>` is the GitHub account that hosts this repository.
 
 3. Verify the release.
 
