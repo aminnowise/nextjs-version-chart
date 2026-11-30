@@ -1,0 +1,18 @@
+apiVersion: v1
+entries:
+  nextjs-version:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-11-30T20:12:07.499945702+01:00"
+    description: Runs the Next.js version service, which reports its application version
+      and the chart version.
+    digest: 0afc1b2ae01b42c0fce92175c4489c0204496d50c4f83bb565535308e2f1b96c
+    home: https://github.com/aminnowise/nextjs-version-chart
+    name: nextjs-version
+    sources:
+    - https://github.com/aminnowise/nextjs-version-app
+    type: application
+    urls:
+    - https://github.com/aminnowise/nextjs-version-chart/releases/download/nextjs-version-0.0.1/nextjs-version-0.0.1.tgz
+    version: 0.0.1
+generated: "2026-11-30T20:12:07.499514594+01:00"
