@@ -4,3 +4,6 @@ description: Runs the Next.js version service, which reports its application ver
 type: application
 version: 0.0.1
 appVersion: "0.1.0"
+home: https://github.com/aminnowise/nextjs-version-chart
+sources:
+  - https://github.com/aminnowise/nextjs-version-app
